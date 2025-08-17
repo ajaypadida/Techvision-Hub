@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVision Hub - Advanced Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced-features.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h2>TechVision Hub</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="aiChatbot" class="ai-chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>AI Assistant</h4>
+                <span class="status online">Online</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-comments"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask me anything...">
+                <button id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <div class="toast-content">
+            <i class="fas fa-bell"></i>
+            <span id="toastMessage">New notification received</span>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <!-- Advanced Search Modal -->
+    <div id="advancedSearchModal" class="modal">
+        <div class="modal-content search-modal">
+            <div class="modal-header">
+                <h3>Advanced Search</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="searchCategory">
+                            <option value="">All Categories</option>
+                            <option value="projects">Projects</option>
+                            <option value="team">Team</option>
+                            <option value="analytics">Analytics</option>
+                            <option value="reports">Reports</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date Range</label>
+                        <input type="date" id="searchStartDate">
+                        <input type="date" id="searchEndDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="active" checked> Active</label>
+                            <label><input type="checkbox" value="completed"> Completed</label>
+                            <label><input type="checkbox" value="pending"> Pending</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <!-- Search results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>TechVision</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </li>
+                    <li class="nav-item" data-section="projects">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Projects</span>
+                    </li>
+                    <li class="nav-item" data-section="team">
+                        <i class="fas fa-users"></i>
+                        <span>Team</span>
+                    </li>
+                    <li class="nav-item" data-section="ai-tools">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Tools</span>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="User Avatar">
+                    </div>
+                    <div class="user-info">
+                        <h4>John Developer</h4>
+                        <p>Full Stack Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Welcome back! Here's what's happening today.</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anything..." id="mainSearch">
+                        <button class="advanced-search-btn" id="advancedSearchBtn">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                    <div class="notifications">
+                        <button class="notification-btn" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <div class="theme-toggle">
+                        <button id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <button class="user-menu-btn" id="userMenuBtn">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#preferences"><i class="fas fa-cog"></i> Preferences</a>
+                            <a href="#help"><i class="fas fa-question-circle"></i> Help</a>
+                            <hr>
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card" data-aos="fade-up">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Users</h3>
+                            <p class="stat-number" data-target="1247">0</p>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Revenue</h3>
+                            <p class="stat-number" data-target="89420">0</p>
+                            <span class="stat-change positive">+8.2%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Projects</h3>
+                            <p class="stat-number" data-target="156">0</p>
+                            <span class="stat-change positive">+5.7%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Uptime</h3>
+                            <p class="stat-number" data-target="99.9">0</p>
+                            <span class="stat-change positive">+0.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-container" data-aos="fade-up">
+                        <div class="chart-header">
+                            <h3>Revenue Analytics</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-period="7d">7D</button>
+                                <button class="chart-btn" data-period="30d">30D</button>
+                                <button class="chart-btn" data-period="90d">90D</button>
+                            </div>
+                        </div>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                    <div class="recent-activity" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="quick-actions" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" data-action="new-project">
+                                <i class="fas fa-plus"></i>
+                                <span>New Project</span>
+                            </button>
+                            <button class="action-btn" data-action="generate-report">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Generate Report</span>
+                            </button>
+                            <button class="action-btn" data-action="schedule-meeting">
+                                <i class="fas fa-calendar"></i>
+                                <span>Schedule Meeting</span>
+                            </button>
+                            <button class="action-btn" data-action="export-data">
+                                <i class="fas fa-download"></i>
+                                <span>Export Data</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="team-overview" data-aos="fade-up" data-aos-delay="300">
+                        <h3>Team Overview</h3>
+                        <div class="team-grid" id="teamGrid">
+                            <!-- Team members will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New: Real-time Activity Feed -->
+                <div class="real-time-feed" data-aos="fade-up">
+                    <h3>Real-time Activity Feed</h3>
+                    <div class="feed-container" id="realTimeFeed">
+                        <!-- Real-time updates will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <div class="analytics-header">
+                    <h2>Advanced Analytics</h2>
+                    <p>Comprehensive insights and data visualization</p>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card full-width">
+                        <h3>Performance Metrics</h3>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>User Demographics</h3>
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Geographic Distribution</h3>
+                        <div id="mapContainer" class="map-container">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>Interactive Map</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New: Predictive Analytics -->
+                <div class="predictive-analytics" data-aos="fade-up">
+                    <h3>AI-Powered Predictive Analytics</h3>
+                    <div class="prediction-cards">
+                        <div class="prediction-card">
+                            <div class="prediction-icon">
+                                <i class="fas fa-crystal-ball"></i>
+                            </div>
+                            <h4>Revenue Forecast</h4>
+                            <p class="prediction-value">$125,000</p>
+                            <span class="prediction-period">Next Month</span>
+                            <div class="confidence-meter">
+                                <span>Confidence: 87%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-icon">
+                                <i class="fas fa-trending-up"></i>
+                            </div>
+                            <h4>User Growth</h4>
+                            <p class="prediction-value">+23%</p>
+                            <span class="prediction-period">Next Quarter</span>
+                            <div class="confidence-meter">
+                                <span>Confidence: 92%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <h4>Market Trend</h4>
+                            <p class="prediction-value">Bullish</p>
+                            <span class="prediction-period">Next 6 Months</span>
+                            <div class="confidence-meter">
+                                <span>Confidence: 78%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="content-section">
+                <div class="projects-header">
+                    <h2>Project Management</h2>
+                    <div class="project-controls">
+                        <button class="btn-primary" id="addProjectBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Project
+                        </button>
+                        <button class="btn-secondary" id="bulkActionsBtn">
+                            <i class="fas fa-tasks"></i>
+                            Bulk Actions
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- New: Project Filters -->
+                <div class="project-filters">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Projects</button>
+                        <button class="filter-tab" data-filter="active">Active</button>
+                        <button class="filter-tab" data-filter="completed">Completed</button>
+                        <button class="filter-tab" data-filter="archived">Archived</button>
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button class="view-btn" data-view="kanban">
+                            <i class="fas fa-columns"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Projects will be populated by JavaScript -->
+                </div>
+
+                <!-- New: Kanban Board View -->
+                <div class="kanban-board" id="kanbanBoard" style="display: none;">
+                    <div class="kanban-column">
+                        <h4>To Do</h4>
+                        <div class="kanban-items" data-status="todo">
+                            <!-- Kanban items will be populated here -->
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <h4>In Progress</h4>
+                        <div class="kanban-items" data-status="progress">
+                            <!-- Kanban items will be populated here -->
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <h4>Review</h4>
+                        <div class="kanban-items" data-status="review">
+                            <!-- Kanban items will be populated here -->
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <h4>Done</h4>
+                        <div class="kanban-items" data-status="done">
+                            <!-- Kanban items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section id="team" class="content-section">
+                <div class="team-header">
+                    <h2>Team Management</h2>
+                    <button class="btn-primary" id="addMemberBtn">
+                        <i class="fas fa-user-plus"></i>
+                        Add Member
+                    </button>
+                </div>
+                
+                <div class="team-management-grid">
+                    <div class="team-list" id="teamList">
+                        <!-- Team members will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="team-stats">
+                        <h3>Team Statistics</h3>
+                        <div class="team-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Total Members</span>
+                                <span class="metric-value">24</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Active Projects</span>
+                                <span class="metric-value">18</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Avg. Performance</span>
+                                <span class="metric-value">94.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New: Team Performance Matrix -->
+                <div class="team-performance" data-aos="fade-up">
+                    <h3>Team Performance Matrix</h3>
+                    <div class="performance-matrix" id="performanceMatrix">
+                        <!-- Performance matrix will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- New: AI Tools Section -->
+            <section id="ai-tools" class="content-section">
+                <div class="ai-tools-header">
+                    <h2>AI-Powered Tools</h2>
+                    <p>Leverage artificial intelligence to boost productivity</p>
+                </div>
+                
+                <div class="ai-tools-grid">
+                    <div class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Content Generator</h3>
+                        <p>AI-powered content creation for reports, emails, and documentation</p>
+                        <button class="tool-btn" data-tool="content-generator">
+                            <i class="fas fa-play"></i>
+                            Generate Content
+                        </button>
+                    </div>
+                    
+                    <div class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Data Insights</h3>
+                        <p>Automated data analysis and actionable insights generation</p>
+                        <button class="tool-btn" data-tool="data-insights">
+                            <i class="fas fa-play"></i>
+                            Analyze Data
+                        </button>
+                    </div>
+                    
+                    <div class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Idea Generator</h3>
+                        <p>Brainstorming assistance and creative idea generation</p>
+                        <button class="tool-btn" data-tool="idea-generator">
+                            <i class="fas fa-play"></i>
+                            Generate Ideas
+                        </button>
+                    </div>
+                    
+                    <div class="ai-tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Code Assistant</h3>
+                        <p>AI-powered code review, suggestions, and optimization</p>
+                        <button class="tool-btn" data-tool="code-assistant">
+                            <i class="fas fa-play"></i>
+                            Get Help
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Tool Output Area -->
+                <div class="ai-output-area" id="aiOutputArea" style="display: none;">
+                    <div class="output-header">
+                        <h3 id="outputTitle">AI Tool Output</h3>
+                        <button class="close-output" id="closeOutput">&times;</button>
+                    </div>
+                    <div class="output-content" id="outputContent">
+                        <!-- AI tool output will be displayed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="settings-header">
+                    <h2>Settings & Preferences</h2>
+                    <p>Customize your experience</p>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="themeSelect">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Accent Color</label>
+                            <div class="color-picker">
+                                <input type="color" id="accentColor" value="#6366f1">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>Animation Speed</label>
+                            <select id="animationSpeed">
+                                <option value="slow">Slow</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="fast">Fast</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label>Email Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Push Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" id="pushNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>AI Assistant</label>
+                            <label class="switch">
+                                <input type="checkbox" id="aiAssistant" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Advanced Features</h3>
+                        <div class="setting-item">
+                            <label>Real-time Updates</label>
+                            <label class="switch">
+                                <input type="checkbox" id="realTimeUpdates" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Auto-save</label>
+                            <label class="switch">
+                                <input type="checkbox" id="autoSave" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>Keyboard Shortcuts</label>
+                            <label class="switch">
+                                <input type="checkbox" id="keyboardShortcuts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New: Keyboard Shortcuts Guide -->
+                <div class="shortcuts-guide" data-aos="fade-up">
+                    <h3>Keyboard Shortcuts</h3>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item">
+                            <kbd>Ctrl + K</kbd>
+                            <span>Quick Search</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl + D</kbd>
+                            <span>Toggle Dark Mode</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl + N</kbd>
+                            <span>New Project</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl + T</kbd>
+                            <span>Toggle Sidebar</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl + A</kbd>
+                            <span>Select All</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Esc</kbd>
+                            <span>Close Modal</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notifications</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-item">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="notification-content">
+                        <h4>New Project Assigned</h4>
+                        <p>You have been assigned to Project Alpha</p>
+                        <span class="notification-time">2 minutes ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="notification-content">
+                        <h4>System Update</h4>
+                        <p>Scheduled maintenance in 1 hour</p>
+                        <span class="notification-time">15 minutes ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="notification-content">
+                        <h4>Task Completed</h4>
+                        <p>Frontend optimization completed</p>
+                        <span class="notification-time">1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
